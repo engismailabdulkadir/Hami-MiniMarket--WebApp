@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hami MiniMarket – Order Summary</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="order-page">
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Hami MiniMarket</div>
+
+        <nav id="navLinks">
+            <a href="index.html#hero">Home</a>
+            <a href="index.html#products">Products</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="catalog.html">Shop</a>
+            <a href="order.html">
+                Cart (<span id="navCartCount" class="cart-count">0</span>)
+            </a>
+        </nav>
+
+        <div class="menu-btn" id="menuBtn">☰</div>
+    </header>
+
+    <!-- ORDER WRAPPER -->
+    <main>
+        <section class="order-wrapper">
+            <div class="order-header">
+                <h1>Order Summary</h1>
+                <p>Review your selected items before confirming your order.</p>
+            </div>
+
+            <!-- TABLE OF ITEMS -->
+            <table class="order-table" id="orderTable">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="orderItems">
+                    <!-- Rows will be injected by JS -->
+                </tbody>
+            </table>
+
+            <!-- EMPTY MESSAGE -->
+            <p class="order-empty" id="orderEmpty" style="display:none;">
+                Your cart is empty. Go back to the <a href="catalog.html">Shop</a>.
+            </p>
+
+            <!-- TOTALS + CONFIRM BUTTON -->
+            <div class="order-totals">
+                <div class="order-totals-box">
+                    <div class="order-totals-row">
+                        <span>Subtotal</span>
+                        <span id="orderSubtotal">$0.00</span>
+                    </div>
+                    <div class="order-totals-row">
+                        <span>Tax (5%)</span>
+                        <span id="orderTax">$0.00</span>
+                    </div>
+                    <div class="order-totals-row total">
+                        <span>Total</span>
+                        <span id="orderTotal">$0.00</span>
+                    </div>
+                </div>
+
+                <button class="confirm-order-btn" id="confirmOrderBtn">
+                    Confirm Order
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="topBtn">↑ Top</button>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; <span id="year"></span> Hami MiniMarket. All rights reserved.</p>
+        <div class="social">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">WhatsApp</a>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/order-page.js"></script>
+</body>
+</html>

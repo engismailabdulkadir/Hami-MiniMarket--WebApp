@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hami MiniMarket – Fresh Fruits & Vegetables</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Hami MiniMarket</div>
+
+        <!-- NAV LINKS -->
+        <nav id="navLinks">
+            <a href="#hero">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="catalog.html">Shop</a>
+            <a href="order.html">
+                Cart (<span id="navCartCount" class="cart-count">0</span>)
+            </a>
+        </nav>
+
+        <!-- MOBILE MENU ICON -->
+        <div class="menu-btn" id="menuBtn">☰</div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <h1>Fresh. Local. Trusted.</h1>
+        <p>Hami MiniMarket brings you hand-picked fruits and vegetables straight from local farmers.</p>
+        <a href="catalog.html" class="btn">Shop Now</a>
+    </section>
+
+    <!-- PRODUCTS SECTION (simple grid for Task 1) -->
+    <section id="products">
+        <h2>Popular Picks</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="assets/apple.jpg" alt="Fresh Apples" />
+                <h3>Fresh Red Apples</h3>
+                <p>Sweet and crispy apples perfect for snacks and desserts.</p>
+            </div>
+            <div class="card">
+                <img src="assets/banana.jpg" alt="Bananas" />
+                <h3>Bananas</h3>
+                <p>Rich in potassium and energy – ideal for breakfast.</p>
+            </div>
+            <div class="card">
+                <img src="assets/tomato.jpg" alt="Tomatoes" />
+                <h3>Tomatoes</h3>
+                <p>Juicy and ripe tomatoes for salads and sauces.</p>
+            </div>
+            <div class="card">
+                <img src="assets/carrot.jpg" alt="Carrots" />
+                <h3>Carrots</h3>
+                <p>Fresh carrots loaded with vitamins and crunch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2>About Hami MiniMarket</h2>
+        <p>
+            Hami MiniMarket is a community-driven grocery store that focuses on fresh, seasonal,
+            and locally sourced fruits and vegetables. Our mission is to make healthy eating
+            more accessible and affordable for everyone in the neighborhood.
+        </p>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Have a question or want to place a custom order? Send us a message!</p>
+
+        <form id="contactForm">
+            <input type="text" id="name" name="name" placeholder="Your Name" required />
+            <input type="email" id="email" name="email" placeholder="Your Email" required />
+            <textarea id="message" name="message" placeholder="Your Message..." required></textarea>
+            <button type="submit">Send Message</button>
+            <div class="status" id="contactStatus"></div>
+        </form>
+    </section>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="topBtn">↑ Top</button>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; <span id="year"></span> Hami MiniMarket. All rights reserved.</p>
+        <div class="social">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">WhatsApp</a>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

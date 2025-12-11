@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hami MiniMarket – Product Catalog</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="catalog-page">
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Hami MiniMarket</div>
+
+        <nav id="navLinks">
+            <a href="index.html#hero">Home</a>
+            <a href="index.html#products">Products</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="catalog.html">Shop</a>
+            <a href="order.html">
+                Cart (<span id="navCartCount" class="cart-count">0</span>)
+            </a>
+        </nav>
+
+        <div class="menu-btn" id="menuBtn">☰</div>
+    </header>
+
+    <!-- TITLE / INTRO -->
+    <section class="catalog-top">
+        <h1>Shop Fresh Fruits & Vegetables</h1>
+        <p>Browse our catalog, search by name, and filter by category or price.</p>
+    </section>
+
+    <!-- FILTERS CARD -->
+    <section class="catalog-filters">
+        <!-- Search -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products by name..."
+            />
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-row">
+            <!-- Category filter -->
+            <div class="filter-group">
+                <label for="categoryFilter">Category</label>
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Fruits">Fruits</option>
+                    <option value="Vegetables">Vegetables</option>
+                </select>
+            </div>
+
+            <!-- Price filter -->
+            <div class="filter-group">
+                <label for="priceFilter">Max Price</label>
+                <select id="priceFilter">
+                    <option value="all">No limit</option>
+                    <option value="2">$2</option>
+                    <option value="5">$5</option>
+                    <option value="10">$10</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- MINI CART SECTION -->
+    <section class="cart-section">
+        <button class="cart-mini" id="toggleCartBtn">
+            🛒 View Cart
+            (<span id="miniCartCount" class="cart-count">0</span>)
+        </button>
+
+        <div class="cart-panel" id="cartPanel">
+            <h3>Your Cart</h3>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-summary">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="clear-cart-btn" id="clearCartBtn">Clear Cart</button>
+            <br />
+            <a href="order.html" class="btn" style="margin-top: 8px; display:block; text-align:center;">
+                Go to Checkout
+            </a>
+        </div>
+    </section>
+
+    <!-- CATALOG PRODUCTS GRID -->
+    <section class="catalog-products">
+        <h2>All Products</h2>
+        <div class="grid" id="catalogGrid">
+            <!-- Products will be injected by JS -->
+        </div>
+    </section>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button id="topBtn">↑ Top</button>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; <span id="year"></span> Hami MiniMarket. All rights reserved.</p>
+        <div class="social">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">WhatsApp</a>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/catalog-page.js"></script>
+</body>
+</html>

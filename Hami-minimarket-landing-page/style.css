@@ -1,0 +1,882 @@
+/* ===========================
+   GLOBAL RESET
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* ===========================
+   HEADER & NAV
+   =========================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #2E7D32;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* NAV LINKS (DESKTOP DEFAULT) */
+nav {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE MENU BUTTON */
+.menu-btn {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* SHOW MENU ON MOBILE */
+.showMenu {
+    display: flex !important;
+    flex-direction: column;
+}
+
+/* ===========================
+   HERO SECTION (TASK 1)
+   =========================== */
+#hero {
+    height: 85vh;
+    background: url("assets/hero-bg.jpg") center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    position: relative;
+}
+
+#hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+}
+
+#hero h1,
+#hero p,
+#hero .btn {
+    position: relative;
+    z-index: 2;
+}
+
+.btn {
+    background: #FFC107;
+    padding: 12px 25px;
+    margin-top: 10px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===========================
+   PRODUCTS GRID (TASK 1)
+   =========================== */
+#products {
+    padding: 50px 20px;
+    text-align: center;
+    background: #f8f8f8;
+}
+
+#products h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #2E7D32;
+    font-weight: bold;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card h3 {
+    margin-top: 12px;
+    font-size: 1.15rem;
+    color: #333;
+    font-weight: bold;
+}
+
+/* ===========================
+   ABOUT SECTION
+   =========================== */
+#about {
+    padding: 80px 20px;
+    background: linear-gradient(to right, #e7ffe7, #fffce0);
+    text-align: center;
+    border-radius: 20px;
+    margin: 50px auto 80px;
+    width: 90%;
+    box-shadow: 0 0 25px rgba(0,0,0,0.1);
+}
+
+#about h2 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #2e7d32;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+#about p {
+    font-size: 18px;
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.8;
+    color: #444;
+    background: #ffffffd7;
+    padding: 20px 25px;
+    border-radius: 12px;
+    border-left: 5px solid #2e7d32;
+    border-right: 5px solid #fbc02d;
+}
+
+/* ===========================
+   CONTACT SECTION
+   =========================== */
+#contact {
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #1b5e20, #4caf50);
+    color: white;
+}
+
+#contact form {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    padding: 25px;
+    max-width: 420px;
+    margin: 25px auto;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.85);
+    color: #333;
+}
+
+#contact textarea {
+    height: 120px;
+}
+
+#contact button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #FFC107, #ff9800);
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+/* CONTACT STATUS MESSAGE */
+#contact .status {
+    margin-top: 15px;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* ===========================
+   BACK TO TOP BUTTON
+   =========================== */
+#topBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #2E7D32;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    display: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+footer {
+    background: linear-gradient(135deg, #2e7d32, #FFC107);
+    color: #ffffff;
+    padding: 50px 20px;
+    text-align: center;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+footer p {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+footer .social {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+footer .social a {
+    background: #fff8c4;
+    color: #1b5e20;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer .social a:hover {
+    background: #2e7d32;
+    color: #FFC107;
+}
+
+/* ===========================
+   RESPONSIVE – NAV & GRID
+   =========================== */
+@media (max-width: 768px) {
+    nav {
+        display: none;
+        flex-direction: column;
+        background: #2E7D32;
+        position: absolute;
+        right: 10px;
+        top: 70px;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+}
+
+@media (max-width: 1000px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===========================
+   TASK 2 – PRODUCT CATALOG
+   =========================== */
+body.catalog-page {
+    background: #f8f8f8;
+}
+
+/* Title catalog */
+.catalog-top {
+    padding: 30px 20px 10px;
+    text-align: center;
+}
+
+.catalog-top h1 {
+    font-size: 26px;
+    color: #2E7D32;
+    margin-bottom: 5px;
+}
+
+.catalog-top p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Filters card (search + category + price) */
+.catalog-filters {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    padding: 15px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Search input */
+.search-box {
+    position: relative;
+    flex: 1 1 230px;
+    max-width: 350px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 40px 8px 14px;
+    border-radius: 20px;
+    border: 1px solid #dddddd;
+    font-size: 13px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #2E7D32;
+}
+
+.search-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 16px;
+}
+
+/* Filter row */
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1 1 260px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 140px;
+}
+
+.filter-group label {
+    font-size: 11px;
+    color: #777;
+}
+
+.filter-group select {
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: 1px solid #dddddd;
+    background: #fafafa;
+    font-size: 12px;
+    outline: none;
+}
+
+/* ===========================
+   CART SECTION – GOONI, HOOS KA XIGA FILTERS
+   =========================== */
+.cart-section {
+    max-width: 400px;
+    margin: 0 auto 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+}
+
+/* Cart button */
+.cart-mini {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #1b5e20;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.cart-count {
+    min-width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FFC107;
+    color: #1b5e20;
+    font-weight: bold;
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Cart panel hoosta button-ka */
+.cart-panel {
+    display: none;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    padding: 10px 12px;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.cart-panel.open {
+    display: block;
+}
+
+.cart-panel h3 {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #2E7D32;
+}
+
+.cart-items {
+    max-height: 180px;
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-bottom: 6px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-item-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.cart-item-qty {
+    font-size: 12px;
+    color: #666;
+}
+
+.cart-item-subtotal {
+    font-weight: 600;
+    color: #2E7D32;
+    font-size: 12px;
+}
+
+.cart-empty {
+    font-size: 12px;
+    color: #777;
+}
+
+.cart-summary {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+.clear-cart-btn {
+    width: 100%;
+    border-radius: 8px;
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    font-size: 13px;
+}
+
+.clear-cart-btn:hover {
+    background: #ffcdd2;
+}
+
+/* ===========================
+   CATALOG PRODUCTS
+   =========================== */
+.catalog-products {
+    padding: 20px 20px 60px;
+    background: #f8f8f8;
+
+}
+
+.catalog-products h2 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: #2E7D32;
+    font-weight: bold;
+     text-align: center;
+}
+
+/* HERE UPDATED: center all products in Shop */
+.catalog-products .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+    justify-content: center;
+}
+
+/* Product texts */
+.product-name {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #333;
+    margin-top: 8px;
+}
+
+.product-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-top: 4px;
+    color: #777;
+}
+
+.product-category {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.product-unit {
+    color: #666;
+}
+
+.product-price {
+    margin-top: 4px;
+    font-weight: bold;
+    color: #2E7D32;
+    font-size: 14px;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: none;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #FFC107;
+    color: #333;
+    cursor: pointer;
+}
+
+.add-to-cart-btn:hover {
+    background: #ffb300;
+}
+
+/* ===========================
+   RESPONSIVE – CATALOG & CART
+   =========================== */
+@media (max-width: 768px) {
+    .catalog-top {
+        padding: 20px 15px 6px;
+    }
+
+    .catalog-filters {
+        padding: 14px 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+    .search-box input {
+        padding: 10px 44px 10px 16px;
+        font-size: 14px;
+    }
+
+    .search-icon {
+        right: 16px;
+        font-size: 18px;
+    }
+
+    .filter-row {
+        width: 100%;
+        justify-content: space_between;
+        gap: 10px;
+    }
+
+    .filter-group {
+        flex: 1 1 48%;
+    }
+
+    .cart-section {
+        max-width: 100%;
+        padding: 0 16px;
+    }
+
+    .catalog-products {
+        padding: 20px 15px 60px;
+    }
+}
+
+/* ===========================
+   TASK 3 – ORDER SUMMARY PAGE
+   =========================== */
+
+/* Jirka guud ee bogga order-ka */
+body.order-page {
+    background: #f8f8f8;
+}
+
+/* Card-ka weyn ee order summary-ga */
+.order-wrapper {
+    max-width: 900px;
+    margin: 40px auto 70px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px 20px 28px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+/* Cinwaanka sare */
+.order-header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.order-header h1 {
+    font-size: 26px;
+    color: #2E7D32;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.order-header p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Jadwalka alaabta */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+.order-table thead {
+    background: #e8f5e9;
+}
+
+.order-table th,
+.order-table td {
+    padding: 8px 10px;
+    font-size: 14px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+}
+
+.order-table th {
+    font-weight: 700;
+    color: #2E7D32;
+}
+
+.order-table td.price,
+.order-table td.subtotal,
+.order-table th:nth-child(3),
+.order-table th:nth-child(4) {
+    text-align: right;
+}
+
+/* Input-ka quantity-ga */
+.qty-input {
+    width: 60px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #dddddd;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Remove button */
+.remove-btn {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #ffebee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background: #ffcdd2;
+}
+
+/* Haddii cart-ku maran yahay */
+.order-empty {
+    padding: 10px 0 4px;
+    font-size: 14px;
+    text-align: center;
+    color: #777;
+}
+
+/* Qaybta totals-ka */
+.order-totals {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 18px;
+    align-items: flex-end;
+    margin-top: 10px;
+}
+
+.order-totals-box {
+    min-width: 230px;
+    background: #f9fff7;
+    border-radius: 12px;
+    padding: 12px 16px;
+    border-left: 4px solid #2E7D32;
+}
+
+.order-totals-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: #444;
+}
+
+.order-totals-row.total {
+    font-weight: 700;
+    font-size: 15px;
+    color: #1b5e20;
+}
+
+/* Confirm Order button */
+.confirm-order-btn {
+    width: 100%;
+    max-width: 260px;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #FFC107, #ff9800);
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Bogga order-ka mobile */
+@media (max-width: 700px) {
+    .order-wrapper {
+        margin: 24px 12px 40px;
+        padding: 18px 14px 22px;
+    }
+
+    .order-table th,
+    .order-table td {
+        font-size: 13px;
+        padding: 6px 6px;
+    }
+
+    .order-totals {
+        justify-content: center;
+        align-items: stretch;
+    }
+
+    .confirm-order-btn {
+        max-width: 100%;
+    }
+}
+
+/* === TASK: HERO BACKGROUND BLUR EFFECT === */
+#hero {
+    position: relative;
+    background: url("assets/hero.jpg") center/cover no-repeat;
+    backdrop-filter: blur(4px);
+}
+
+/* Blur overlay for better readability */
+#hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(6px);
+}
+
+#hero h1,
+#hero p,
+#hero .btn {
+    position: relative;
+    z-index: 2;
+}
